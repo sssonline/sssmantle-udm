@@ -13,37 +13,9 @@ along with this software (see the LICENSE.md file). If not, see
 <http://creativecommons.org/publicdomain/zero/1.0/>.
 -->
 <entity-facade-xml type="seed-initial">
-    <!-- NOTE: when updating these it's best to delete the indexes through ElasticSearch, then reindex the MantleSales feed:
-
-        curl http://localhost:9200/_cat/indices?v
-
-        curl -X DELETE http://localhost:9200/mantle_project?pretty
-        curl -X DELETE http://localhost:9200/mantle_task?pretty
-        curl -X DELETE http://localhost:9200/mantle_event?pretty
-        curl -X DELETE http://localhost:9200/mantle_request?pretty
-    -->
-
-    <!-- Project -->
-    <dataDocuments dataDocumentId="MantleProject" indexName="mantle" documentName="Project"
-            primaryEntityName="mantle.work.effort.WorkEffort" documentTitle="${name}">
-        <fields fieldSeqId="01" fieldPath="workEffortId"/>
-        <fields fieldSeqId="02" fieldPath="workEffortName" fieldNameAlias="name"/>
-        <fields fieldSeqId="03" fieldPath="workEffortTypeEnumId"/><!-- this is aliased so we can have a condition on it -->
-        <fields fieldSeqId="04" fieldPath="status:description" fieldNameAlias="status"/>
-        <fields fieldSeqId="05" fieldPath="type:description" fieldNameAlias="type"/>
-        <fields fieldSeqId="06" fieldPath="purpose:description" fieldNameAlias="purpose"/>
-        <fields fieldSeqId="10" fieldPath="parties:partyId"/>
-        <fields fieldSeqId="11" fieldPath="parties:role:description" fieldNameAlias="role"/>
-        <fields fieldSeqId="12" fieldPath="parties:person:firstName"/>
-        <fields fieldSeqId="13" fieldPath="parties:person:lastName"/>
-        <fields fieldSeqId="14" fieldPath="parties:organization:organizationName"/>
-        <fields fieldSeqId="17" fieldPath="ownerPartyId"/>
-
-        <conditions conditionSeqId="01" fieldNameAlias="workEffortTypeEnumId" fieldValue="WetProject"/>
-    </dataDocuments>
 
     <!-- Task -->
-    <dataDocuments dataDocumentId="MantleTask" indexName="mantle" documentName="Task"
+    <dataDocuments dataDocumentId="MantleTask" documentName="Task"
             primaryEntityName="mantle.work.effort.WorkEffort" documentTitle="${name}">
         <fields fieldSeqId="01" fieldPath="workEffortId"/>
         <fields fieldSeqId="02" fieldPath="rootWorkEffortId" fieldNameAlias="project"/>
@@ -87,7 +59,7 @@ along with this software (see the LICENSE.md file). If not, see
     </dataDocuments>
 
     <!-- Event -->
-    <dataDocuments dataDocumentId="MantleEvent" indexName="mantle" documentName="Event"
+    <dataDocuments dataDocumentId="MantleEvent" documentName="Event"
             primaryEntityName="mantle.work.effort.WorkEffort" documentTitle="${name}">
         <fields fieldSeqId="01" fieldPath="workEffortId"/>
         <fields fieldSeqId="02" fieldPath="rootWorkEffortId" fieldNameAlias="project"/>
@@ -124,7 +96,7 @@ along with this software (see the LICENSE.md file). If not, see
     </dataDocuments>
 
     <!-- Request -->
-    <dataDocuments dataDocumentId="MantleRequest" indexName="mantle" documentName="Request"
+    <dataDocuments dataDocumentId="MantleRequest" documentName="Request"
             primaryEntityName="mantle.request.Request" documentTitle="${name}">
         <fields fieldSeqId="01" fieldPath="requestId"/>
         <fields fieldSeqId="02" fieldPath="requestName" fieldNameAlias="name"/>
@@ -165,12 +137,4 @@ along with this software (see the LICENSE.md file). If not, see
         <fields fieldSeqId="52" fieldPath="communicationEvents:communicationEvent:body" fieldNameAlias="comBody"/>
     </dataDocuments>
 
-    <!-- ================ -->
-    <!-- Search Data Feed -->
-    <moqui.entity.feed.DataFeed dataFeedId="MantleSearch">
-        <documents dataDocumentId="MantleProject"/>
-        <documents dataDocumentId="MantleTask"/>
-        <documents dataDocumentId="MantleEvent"/>
-        <documents dataDocumentId="MantleRequest"/>
-    </moqui.entity.feed.DataFeed>
 </entity-facade-xml>
