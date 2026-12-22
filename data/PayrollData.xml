@@ -305,7 +305,7 @@ along with this software (see the LICENSE.md file). If not, see
     -->
     <moqui.basic.EnumerationType description="Payroll Invoice Time Entry Summary Frequency" enumTypeId="InvoiceTimeEntSumFreq"/>
     <moqui.basic.Enumeration description="Payroll Period" enumId="ItesfPayrollPeriod" enumTypeId="InvoiceTimeEntSumFreq"/>
-    <moqui.basic.Enumeration description="Rrp Thru Date" enumId="ItesfRrpThruDate" enumTypeId="InvoiceTimeEntSumFreq"/>
+    <moqui.basic.Enumeration description="Rrp Through Date" enumId="ItesfRrpThruDate" enumTypeId="InvoiceTimeEntSumFreq"/>
     <moqui.basic.Enumeration description="Time Entry Date" enumId="ItesfTimeEntryDate" enumTypeId="InvoiceTimeEntSumFreq"/>
 
     <mantle.party.PartySettingType description="Payroll Invoice - Time Entry Summary Frequency" partySettingTypeId="PayrollInvTimeEntSumFreq"
