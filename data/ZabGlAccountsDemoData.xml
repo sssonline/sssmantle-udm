@@ -1427,6 +1427,21 @@ along with this software (see the LICENSE.md file). If not, see
     <mantle.ledger.account.GlAccountOrganization glAccountId="850000000" organizationPartyId="DefaultSettings"/>
     <mantle.ledger.account.GlAccountOrganization glAccountId="864000000" organizationPartyId="DefaultSettings"/>
     <mantle.ledger.account.GlAccountOrganization glAccountId="865000000" organizationPartyId="DefaultSettings"/>
+    <!-- the other accounts the AssetTypeGlAccount rows below map, so every mapped account is in the company's chart -->
+    <mantle.ledger.account.GlAccountOrganization glAccountId="131000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="139100000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="139200000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="139300000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="142000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="181000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="181800000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="182000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="183500000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="512000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="671000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="671800000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="672000000" organizationPartyId="DefaultSettings"/>
+    <mantle.ledger.account.GlAccountOrganization glAccountId="673500000" organizationPartyId="DefaultSettings"/>
 
     <mantle.ledger.config.GlAccountTypeDefault glAccountId="121000000" glAccountTypeEnumId="GatAccountsReceivable" organizationPartyId="DefaultSettings"/>
     <mantle.ledger.config.GlAccountTypeDefault glAccountId="121500000" glAccountTypeEnumId="GatInterestIncomeRec" organizationPartyId="DefaultSettings"/>
@@ -1875,23 +1890,24 @@ along with this software (see the LICENSE.md file). If not, see
     <mantle.ledger.config.FinancialAccountReasonGlAccount glAccountId="430000000" reasonEnumId="FatrCsCredit" organizationPartyId="DefaultSettings"/>
     <mantle.ledger.config.FinancialAccountReasonGlAccount glAccountId="784000000" reasonEnumId="FatrErrorAdjust" organizationPartyId="DefaultSettings"/>
 
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpInventory" classEnumId="" organizationPartyId="DefaultSettings"
+    <!-- explicit ids (the same in the install and demo files), so loading both files, or loading again, keeps one row each -->
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultInventory" assetTypeEnumId="AstTpInventory" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="141000000" wipAssetGlAccountId="141200000" receiptGlAccountId="149000000" issuanceGlAccountId="512000000"
                                              transferGlAccountId="142000000" profitGlAccountId="411000000" lossGlAccountId="525000000"
                                              receiptTransTypeEnumId="AttInventoryReceipt" issuanceTransTypeEnumId="AttInventoryIssuance"
                                              shrinkageGlAccountId="527000000" foundGlAccountId="814300000"/>
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpInventory" classEnumId="AsClsInventoryRaw" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultInventoryRaw" assetTypeEnumId="AstTpInventory" classEnumId="AsClsInventoryRaw" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="141100000" wipAssetGlAccountId="141200000" receiptGlAccountId="149100000" issuanceGlAccountId="512000000"
                                              transferGlAccountId="142000000" profitGlAccountId="411000000" lossGlAccountId="525000000"
                                              receiptTransTypeEnumId="AttInventoryReceipt" issuanceTransTypeEnumId="AttInventoryIssuance"
                                              shrinkageGlAccountId="527000000" foundGlAccountId="814300000"/>
     <!-- NOTE: sub-assemblies are tracked in the same account as raw materials (WIP is for inventory consumed in a run and moved to finished good or back to raw materials when produced from a run) -->
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpInventory" classEnumId="AsClsInventorySub" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultInventorySub" assetTypeEnumId="AstTpInventory" classEnumId="AsClsInventorySub" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="141100000" wipAssetGlAccountId="141200000" receiptGlAccountId="149100000" issuanceGlAccountId="512000000"
                                              transferGlAccountId="142000000" profitGlAccountId="411000000" lossGlAccountId="525000000"
                                              receiptTransTypeEnumId="AttInventoryReceipt" issuanceTransTypeEnumId="AttInventoryIssuance"
                                              shrinkageGlAccountId="527000000" foundGlAccountId="814300000"/>
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpInventory" classEnumId="AsClsInventoryFin" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultInventoryFin" assetTypeEnumId="AstTpInventory" classEnumId="AsClsInventoryFin" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="141300000" wipAssetGlAccountId="141200000" receiptGlAccountId="149300000" issuanceGlAccountId="512000000"
                                              transferGlAccountId="142000000" profitGlAccountId="411000000" lossGlAccountId="525000000"
                                              receiptTransTypeEnumId="AttInventoryReceipt" issuanceTransTypeEnumId="AttInventoryIssuance"
@@ -1904,43 +1920,43 @@ along with this software (see the LICENSE.md file). If not, see
             receiptTransTypeEnumId="" issuanceTransTypeEnumId=""/>
     -->
 
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpFixed" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultFixed" assetTypeEnumId="AstTpFixed" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="131000000" receiptGlAccountId="139000000" issuanceGlAccountId="253000000" transferGlAccountId=""
                                              accDepreciationGlAccountId="182000000" depreciationGlAccountId="672000000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
                                              shrinkageGlAccountId="793200000" foundGlAccountId="814200000"/>
 
     <!-- TODO more detailed mappings for various Equipment classes -->
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpEquipment" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultEquipment" assetTypeEnumId="AstTpEquipment" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="131100000" receiptGlAccountId="139100000" issuanceGlAccountId="253100000" transferGlAccountId=""
                                              accDepreciationGlAccountId="182000000" depreciationGlAccountId="672000000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
                                              shrinkageGlAccountId="793200000" foundGlAccountId="814200000"/>
 
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpRental" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultRental" assetTypeEnumId="AstTpRental" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="131100000" receiptGlAccountId="139100000" issuanceGlAccountId="253100000" transferGlAccountId=""
                                              accDepreciationGlAccountId="182000000" depreciationGlAccountId="672000000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
                                              shrinkageGlAccountId="793200000" foundGlAccountId="814200000"/>
     <!-- NOTE: rental of assets profit goes to 403000000, handled through ItemRental invoice item mapping -->
 
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpRealEstate" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultRealEstate" assetTypeEnumId="AstTpRealEstate" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="132000000" receiptGlAccountId="139200000" issuanceGlAccountId="253200000" transferGlAccountId=""
                                              accDepreciationGlAccountId="181000000" depreciationGlAccountId="671000000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
                                              shrinkageGlAccountId="793200000" foundGlAccountId="814200000"/>
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpInvRealEstate" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultInvRealEstate" assetTypeEnumId="AstTpInvRealEstate" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="132800000" receiptGlAccountId="139200000" issuanceGlAccountId="253200000" transferGlAccountId=""
                                              accDepreciationGlAccountId="181800000" depreciationGlAccountId="671800000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
                                              shrinkageGlAccountId="793200000" foundGlAccountId="814200000"/>
 
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpBearerBiological" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultBearerBiological" assetTypeEnumId="AstTpBearerBiological" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="134600000" receiptGlAccountId="139300000" issuanceGlAccountId="253300000" transferGlAccountId=""
                                              accDepreciationGlAccountId="183500000" depreciationGlAccountId="673500000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
                                              shrinkageGlAccountId="793200000" foundGlAccountId="814200000"/>
-    <mantle.ledger.config.AssetTypeGlAccount assetTypeEnumId="AstTpBiological" classEnumId="" organizationPartyId="DefaultSettings"
+    <mantle.ledger.config.AssetTypeGlAccount assetTypeGlAccountId="DefaultBiological" assetTypeEnumId="AstTpBiological" classEnumId="" organizationPartyId="DefaultSettings"
                                              assetGlAccountId="134500000" receiptGlAccountId="139300000" issuanceGlAccountId="253300000" transferGlAccountId=""
                                              accDepreciationGlAccountId="183500000" depreciationGlAccountId="673500000" profitGlAccountId="814100000" lossGlAccountId="793100000"
                                              receiptTransTypeEnumId="AttAssetReceipt" issuanceTransTypeEnumId="AttAssetIssuance"
